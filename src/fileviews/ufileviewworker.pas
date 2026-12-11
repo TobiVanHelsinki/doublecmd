@@ -606,7 +606,11 @@ begin
   begin
     Result := True;
 
-    if (AFile.Name = '..') or (AFile.Name = '.') then
+    // The parent directory never matches a filter, so hide it
+    if (AFile.Name = '..') then
+      Result := True
+    else
+    if (AFile.Name = '.') then
       Result := False
     else
     if (aFilterOptions.Items = qsiFiles) and
@@ -656,7 +660,11 @@ begin
   begin
     Result := True;
 
-    if (AFile.Name = '..') or (AFile.Name = '.') then
+    // The parent directory never matches a filter, so hide it
+    if (AFile.Name = '..') then
+      Result := True
+    else
+    if (AFile.Name = '.') then
       Result := False
     else
     if (aFilterOptions.Items = qsiFiles) and
