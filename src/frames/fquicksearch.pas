@@ -485,7 +485,10 @@ begin
   Result := False;
 
   // Check for certain Ascii keys.
-  if (Length(UTF8Key) = 1) and (UTF8Key[1] in [#0..#32,'+','-','*']) then
+  // '+', '-' and '*' start quick search/filter like any other character:
+  // the selection commands are bound to Num+, Num- and Num*, and a key
+  // handled as a hotkey does not reach this point.
+  if (Length(UTF8Key) = 1) and (UTF8Key[1] in [#0..#32]) then
     Exit;
 
   ModifierKeys := GetKeyShiftStateEx;
